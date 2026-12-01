@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class HealthUI : MonoBehaviour
 {
-    //TODO: Show health bar only while player sees enemy
 
     [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private TextMeshProUGUI _healthText;
@@ -16,20 +15,20 @@ public class HealthUI : MonoBehaviour
     private void Awake()
     {
         _health = GetComponentInParent<Health>();
-        _health.OnHealthChanged += UpdateHealthBar;
+        _health.OnHealthChanged += UpdateUI;
     }
 
     private void Start()
     {
-        UpdateHealthBar(_health.CurrentHealth.Value);
+        UpdateUI(_health.CurrentHealth.Value);
     }
 
     private void OnDestroy()
     {
-        _health.OnHealthChanged -= UpdateHealthBar;
+        _health.OnHealthChanged -= UpdateUI;
     }
 
-    private void UpdateHealthBar(float currentHealth)
+    private void UpdateUI(float currentHealth)
     {
         _nameText.text = _health.EntityName.Value.ToString();
         _healthBar.fillAmount = currentHealth / _health.MaxHealth.Value;
@@ -38,12 +37,12 @@ public class HealthUI : MonoBehaviour
 
     public void Show()
     {
-        _healthCanvas.enabled = true;
+        _healthCanvas.gameObject.SetActive(true);
     }
 
     public void Hide()
     {
-        _healthCanvas.enabled= false;
+        _healthCanvas.gameObject.SetActive(false);
     }
 
 }

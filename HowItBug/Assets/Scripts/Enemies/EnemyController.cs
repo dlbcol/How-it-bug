@@ -1,28 +1,31 @@
 using System;
 using Unity.Netcode;
 
-public class EnemyController : NetworkBehaviour
+public class EnemyController : NetworkBehaviour, IHasHealth
 {
 
     public EnemyData Data;
     public event Action<EnemyController> OnDeath;
 
-    private Health _health;
+    public string Name => Data.Name;
+    public float MaxHealth => Data.MaxHealth;
+    public Health Health { get; private set; }
+
     private NetworkObject _networkObject;
 
     private void Awake()
     {
-        _health = GetComponent<Health>();
+        Health = GetComponent<Health>();
         _networkObject = GetComponent<NetworkObject>();
 
-        _health.OnDeath += EnemyDied;
+        Health.OnDeath += EnemyDied;
     }
 
     public void Spawn()
     {
         gameObject.SetActive(true);
         _networkObject.Spawn();
-        _health.Initialize(Data);
+        Health.Initialize(this);
     }
 
     public void Despawn()

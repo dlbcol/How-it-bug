@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class Health : NetworkBehaviour
 {
-
     public NetworkVariable<float> CurrentHealth = new(0f,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
@@ -17,8 +16,9 @@ public class Health : NetworkBehaviour
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
 
-    public IEntity Entity { get; private set; }
+    public IHasHealth Entity { get; private set; }
     public bool IsDead => CurrentHealth.Value <= 0f;
+    public HealthUI UI {  get; private set; }
 
     public event Action OnDeath;
     public event Action<float> OnHealthChanged;
@@ -26,6 +26,7 @@ public class Health : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         CurrentHealth.OnValueChanged += NotifyHealthChanged;
+        UI = GetComponentInChildren<HealthUI>();
     }
 
     public override void OnNetworkDespawn()
@@ -33,7 +34,7 @@ public class Health : NetworkBehaviour
         CurrentHealth.OnValueChanged -= NotifyHealthChanged;
     }
 
-    public void Initialize(IEntity entity)
+    public void Initialize(IHasHealth entity)
     {
         Entity = entity;
         CurrentHealth.Value = entity.MaxHealth;

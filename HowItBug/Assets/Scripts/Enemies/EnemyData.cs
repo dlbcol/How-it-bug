@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Scriptable Objects/EnemyData")]
-public class EnemyData : ScriptableObject, IEntity
+public class EnemyData : ScriptableObject
 {
     [Header("Enemy Base Settings")]
     [SerializeField] private string _name = string.Empty;
