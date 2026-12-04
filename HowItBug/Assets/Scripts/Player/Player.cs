@@ -9,13 +9,24 @@ public class Player : NetworkBehaviour
     {
         _raycastController = GetComponent<RaycastController>();
         _targetHealthController = GetComponent<TargetHealthControler>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        Debug.Log(
+    $"Player spawned | " +
+    $"IsOwner: {IsOwner} | " +
+    $"IsServer: {IsServer} | " +
+    $"LocalClientId: {NetworkManager.LocalClientId} | " +
+    $"OwnerClientId: {OwnerClientId}"
+);
 
         DisableNonOwnerComponents();
     }
 
     private void DisableNonOwnerComponents()
     {
-        if (!IsOwner) return;
+        if (IsOwner) return;
 
         _raycastController.enabled = false;
         _targetHealthController.enabled = false;

@@ -5,10 +5,23 @@ public class TargetHealthControler : MonoBehaviour
     private IHasHealth _currentTarget;
 
     private RaycastController _controller;
+    private Camera _camera;
+
 
     private void Awake()
     {
         _controller = GetComponent<RaycastController>();
+        _camera = GetComponentInChildren<Camera>();
+    }
+
+    private void Update()
+    {
+        if(_currentTarget != null)
+        {
+            Vector3 direction = _currentTarget.Health.UI.transform.position - _camera.transform.position;
+            direction.y = 0f;
+            _currentTarget.Health.UI.transform.rotation = Quaternion.LookRotation(direction);
+        }
     }
 
     private void OnEnable()
